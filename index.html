@@ -585,6 +585,14 @@ const tick=()=>{const y=scrollY,vh=innerHeight;vel+=((y-lastY)-vel)*.12;lastY=y;
 if(FINE&&!RM){document.documentElement.classList.add('hasCur');const c=$('#cur');
  addEventListener('mousemove',e=>{c.style.translate=`${e.clientX}px ${e.clientY}px`;const t=e.target.closest('[data-cur],a,button,label,.chip');c.classList.toggle('view',!!(t&&t.dataset.cur=='view'));c.classList.toggle('link',!!t&&!(t.dataset.cur=='view'))});
  addEventListener('mousedown',()=>c.classList.add('down'));addEventListener('mouseup',()=>c.classList.remove('down'));
+// weighted wheel scrolling. Wheel and trackpad only: touch, keys and the scrollbar stay native
+if(FINE&&!RM){let goal=0,pos=0,last=0,then=0,run=0;
+ const glide=now=>{if(Math.abs(scrollY-last)>2){run=0;return}// something else scrolled (page change, keys): let go
+  pos+=(goal-pos)*(1-Math.exp(-Math.min(64,now-then)/220));then=now;if(Math.abs(goal-pos)<.5)pos=goal;
+  scrollTo(0,pos);last=scrollY;run=pos==goal?0:requestAnimationFrame(glide)};
+ addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest('textarea'))return;e.preventDefault();
+  if(!run){pos=goal=last=scrollY;then=performance.now();run=requestAnimationFrame(glide)}
+  goal=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,goal+e.deltaY*(e.deltaMode?32:1)*.75))},{passive:false})}
  document.addEventListener('mouseleave',()=>c.style.opacity=0);document.addEventListener('mouseenter',()=>c.style.opacity=1);
  const pic=$('.portrait img');addEventListener('mousemove',e=>{pic.style.translate=`${((.5-e.clientX/innerWidth)*18).toFixed(1)}px 0`});
  addEventListener('mousemove',e=>$$('.name>span').forEach(n=>{const r=n.getBoundingClientRect();n.style.setProperty('--mx',e.clientX-r.left+'px');n.style.setProperty('--my',e.clientY-r.top+'px')}));
