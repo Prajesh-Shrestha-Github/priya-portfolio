@@ -7,7 +7,7 @@
 <title>Priya Shrestha portfolio prototype</title>
 <meta name="claude:search" content="A clickable, responsive prototype of a digital marketer's portfolio website with home, work index, two case studies, about and contact views. It has an editorial magazine look on warm paper with a large display-serif name, a portrait slot, colour-block project covers and hand-painted storyboard frames. A floating type panel switches between display font pairings to compare them.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,800&family=Familjen+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Kalnia:wght@300;400;600;700&family=Martian+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Noto+Sans+JP:wght@400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Syne:wght@500;800&family=Tiro+Devanagari+Hindi&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Martian+Mono:wght@400&family=Noto+Sans+JP:wght@400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tiro+Devanagari+Hindi&display=swap">
 <style>
 /* VOICE: confident editorial, warm, a person not an agency
    IDEA: a magazine where each project is a cover led by its number
@@ -15,7 +15,7 @@
    COLOUR and TYPE: paper, ink, hanko red; display serif + Familjen + Martian Mono
    LAYOUT: asymmetric 12-col editorial grid, list index, full-bleed bands */
 :root{color-scheme:light;--paper:#F2EDE4;--paper2:#E7E0D4;--ink:#141210;--red:#B83D18;--muted:#6B655C;--line:#D1CABD;--indigo:#1F2A5C;--saffron:#F2B33D;--crimson:#7A1E2C;--onink:#D1CABD;
---d:'Kalnia',Georgia,serif;--w1:700;--w2:300;--w:400;--emw:600;--ems:normal;--n2s:normal;--sc:1;--tr:-.03em;--st:100%;
+--d:'Playfair Display',Georgia,serif;--w1:700;--w2:400;--w:400;--emw:400;--ems:italic;--n2s:italic;--sc:.98;--tr:-.025em;--st:100%;
 --s:'Familjen Grotesk',system-ui,sans-serif;--m:'Martian Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -187,14 +187,6 @@ form input,form textarea{display:block;width:100%;margin-top:6px;background:none
 form input:focus,form textarea:focus{outline:none;border-bottom:2px solid var(--red)}
 .sent{min-height:24px;color:var(--saffron);margin-top:12px}
 /* type panel */
-.tp{position:fixed;right:16px;bottom:16px;z-index:40}
-.tp>button{min-height:48px;padding:0 18px;border-radius:24px;background:var(--ink);color:var(--paper);border:1px solid var(--paper);font:500 15px var(--s);cursor:pointer}
-.tp .box{display:none;position:absolute;bottom:58px;right:0;width:min(330px,calc(100vw - 32px));background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:12px}
-.tp.open .box{display:block}
-.tp .box p{margin:4px 6px 10px;font-size:13px;color:var(--muted)}
-.tp label{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 8px;border-radius:6px;cursor:pointer}
-.tp label:hover{background:var(--paper2)}.tp input{accent-color:var(--red);width:18px;height:18px}
-.tp .sm{display:block;font-size:12px;color:var(--muted)}.tp .nm{font-size:22px;line-height:1}
 @media (max-width:900px){
  .heroRow,.ab,.cgrid,.phase,.story>div{grid-template-columns:minmax(0,1fr);gap:24px}
  .draw>div:first-child{grid-template-columns:minmax(0,1fr);row-gap:16px;margin-bottom:32px}.draw>div:first-child>*{grid-column:1!important;grid-row:auto!important}
@@ -503,10 +495,6 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
  <div class="row"><span>© 2026 Priya Shrestha</span><span>Tokyo, Japan · Kathmandu roots</span><a href="#home">Back to top ↑</a></div>
 </footer>
 
-<div class="tp" id="tp">
- <div class="box" role="radiogroup" aria-label="Display font"><p>Compare display fonts. Body stays Familjen Grotesk so only the personality changes.</p><div id="fonts"></div></div>
- <button id="tpBtn" aria-expanded="false">Aa Type</button>
-</div>
 
 <script>
 {
@@ -520,14 +508,6 @@ const P=[
  {id:'',g:3,nm:'Did you eat?',cat:'Spec campaign',ctx:'Self-initiated remittance concept',res:'20-second Reel, Japan → Nepal',c:'c-sand',big:'Did you eat?'}];
 P.forEach((p,i)=>p.no='0'+(i+1));
 const FR=[['frame-lights','Lights strung across the street at festival time'],['frame-tika','Receiving tika and a blessing'],['frame-cards','The family around a game of cards'],['frame-swing','A kite and the bamboo swing']];
-const FONTS=[
- {id:'kalnia',nm:'Kalnia',note:'Current · rare, inky contrast',v:{d:"'Kalnia',Georgia,serif",w1:700,w2:300,w:400,emw:600,ems:'normal',n2s:'normal',sc:1,tr:'-.03em',st:'100%'}},
- {id:'instrument',nm:'Instrument Serif',note:'Condensed editorial, italic emphasis',v:{d:"'Instrument Serif',Georgia,serif",w1:400,w2:400,w:400,emw:400,ems:'italic',n2s:'italic',sc:1.22,tr:'-.02em',st:'100%'}},
- {id:'editorial',nm:'Editorial New*',note:'*Paid font; Newsreader Light stands in',v:{d:"'Newsreader',Georgia,serif",w1:400,w2:300,w:300,emw:300,ems:'italic',n2s:'italic',sc:1.08,tr:'-.035em',st:'100%'}},
- {id:'young',nm:'Young Serif',note:'Warm, rounded, friendly',v:{d:"'Young Serif',Georgia,serif",w1:400,w2:400,w:400,emw:400,ems:'normal',n2s:'normal',sc:.9,tr:'-.03em',st:'100%'}},
- {id:'playfair',nm:'Playfair Display',note:'Classic gallery contrast',v:{d:"'Playfair Display',Georgia,serif",w1:700,w2:400,w:400,emw:400,ems:'italic',n2s:'italic',sc:.98,tr:'-.025em',st:'100%'}},
- {id:'syne',nm:'Syne',note:'Wide, art-directed statement',v:{d:"'Syne',system-ui,sans-serif",w1:800,w2:500,w:500,emw:800,ems:'normal',n2s:'normal',sc:.86,tr:'-.04em',st:'100%'}},
- {id:'archivo',nm:'Archivo Expanded',note:'Heavy grotesque, poster energy',v:{d:"'Archivo',system-ui,sans-serif",w1:800,w2:400,w:800,emw:800,ems:'normal',n2s:'normal',sc:.72,tr:'-.03em',st:'125%'}}];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // home tiles: the two selected projects under the Tetoteto flagship
@@ -587,12 +567,6 @@ $('#menuBtn').addEventListener('click',()=>{const n=$('#nav');n.classList.toggle
 $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText('priya48.ps@gmail.com');b.textContent='Copied'}catch(e){b.textContent='priya48.ps@gmail.com'}setTimeout(()=>b.textContent='Copy email',2000)});
 $('#form').addEventListener('submit',e=>{e.preventDefault();$('#sent').textContent='This is a prototype, so nothing was sent. On the live site this goes straight to Priya.'});
 // font switcher
-const root=document.documentElement;
-const apply=id=>{const f=FONTS.find(x=>x.id==id)||FONTS[0];for(const [k,v] of Object.entries(f.v))root.style.setProperty('--'+k,v);try{localStorage.setItem('ps-font',f.id)}catch(e){}};
-let saved='kalnia';try{saved=localStorage.getItem('ps-font')||'kalnia'}catch(e){}
-$('#fonts').innerHTML=FONTS.map(f=>`<label><input type="radio" name="font" value="${f.id}" ${f.id==saved?'checked':''}><span><span class="nm" style="font-family:${f.v.d};font-weight:${f.v.w1};font-stretch:${f.v.st}">${esc(f.nm)}</span><span class="sm">${esc(f.note)}</span></span></label>`).join('');
-$('#fonts').addEventListener('change',e=>apply(e.target.value));apply(saved);
-$('#tpBtn').addEventListener('click',()=>{const t=$('#tp');t.classList.toggle('open');$('#tpBtn').setAttribute('aria-expanded',t.classList.contains('open'))});
 
 // ===== motion, cursor, depth =====
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -634,7 +608,7 @@ if(FINE&&!RM){document.documentElement.classList.add('hasCur');const c=$('#cur')
  const pic=$('.portrait img');addEventListener('mousemove',e=>{pic.style.translate=`${((.5-e.clientX/innerWidth)*18).toFixed(1)}px 0`});
  addEventListener('mousemove',e=>$$('.name>span').forEach(n=>{const r=n.getBoundingClientRect();n.style.setProperty('--mx',e.clientX-r.left+'px');n.style.setProperty('--my',e.clientY-r.top+'px')}));
  // magnetic buttons
- const magnet=()=>$$('.btn,.pill,.menuBtn,#tpBtn').forEach(b=>{if(b.dataset.mg)return;b.dataset.mg=1;b.classList.add('mag');b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left-r.width/2)*.3).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*.35).toFixed(1)}px`});b.addEventListener('mouseleave',()=>b.style.translate='0 0')});magnet();
+ const magnet=()=>$$('.btn,.pill,.menuBtn').forEach(b=>{if(b.dataset.mg)return;b.dataset.mg=1;b.classList.add('mag');b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left-r.width/2)*.3).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*.35).toFixed(1)}px`});b.addEventListener('mouseleave',()=>b.style.translate='0 0')});magnet();
  // 3D tilt on covers
  document.addEventListener('mousemove',e=>{const t=e.target.closest('.tile');$$('.tile .cv').forEach(cv=>{if(!t||!t.contains(cv)){cv.style.setProperty('--rx','0deg');cv.style.setProperty('--ry','0deg')}});if(!t)return;const cv=t.querySelector('.cv'),r=cv.getBoundingClientRect();cv.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*10).toFixed(2)+'deg');cv.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*8).toFixed(2)+'deg')});}
 const csView=()=>document.body.classList.toggle('cs',['tetoteto','codeinjapan','cg','dashainvr'].includes(location.hash.slice(1)));addEventListener('hashchange',()=>setTimeout(csView,260));csView();
