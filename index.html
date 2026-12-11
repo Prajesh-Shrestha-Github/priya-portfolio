@@ -67,6 +67,7 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 .seal{position:absolute;left:0;top:2%;z-index:4;width:104px;height:104px;border-radius:20px;background:var(--red);color:var(--paper);transform:rotate(-8deg);display:grid;place-content:center;text-align:center;font:32px/1 'Tiro Devanagari Hindi',serif}
 .seal small{display:block;font:10px var(--m);letter-spacing:.06em;margin-top:8px}
 .who{grid-area:2/1;font:400 11px/1.8 var(--m);letter-spacing:.06em;text-transform:uppercase;margin:18px 0 20px}
+.who b{display:block;font-family:var(--d);font-weight:var(--w);font-size:clamp(24px,2.8vw,42px);line-height:1.2;text-transform:none;letter-spacing:-.01em;margin-bottom:4px}
 .stage .nums{grid-area:3/1;align-self:start;margin-bottom:24px}
 .heroRow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding:28px 0 8px}
 .tag{font-size:clamp(30px,4vw,60px);margin:0 0 24px}.tag em{white-space:nowrap}
@@ -84,10 +85,6 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 .feat .bot b{font:400 32px var(--m);margin-inline-end:12px}
 .feat .pill{background:var(--ink);color:var(--paper);border-radius:999px;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;font-weight:500}
 /* marquee */
-.mq{background:var(--ink);color:var(--paper);overflow:hidden;margin-top:80px;padding:20px 0}
-.mq div{display:flex;width:max-content;animation:mq 40s linear infinite}.mq:hover div{animation-play-state:paused}
-.mq span{font-family:var(--d);font-style:var(--ems);font-weight:var(--emw);font-size:clamp(32px,5vw,64px);white-space:nowrap;padding-inline-end:.6em}
-@keyframes mq{to{transform:translateX(-50%)}}
 /* sections */
 .sec{padding-top:clamp(64px,9vw,140px)}
 .hd{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:8px 0 32px}
@@ -118,10 +115,6 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 .strip img{aspect-ratio:1.12;object-fit:cover;width:100%}
 .strip figcaption{font-size:14px;line-height:1.4;color:var(--muted);padding:10px 2px 12px}
 .strip figcaption::before{content:counter(frame,decimal-leading-zero);font:400 12px var(--m);color:var(--red);margin-inline-end:10px}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:1px solid var(--ink);padding-top:28px}
-.steps .d{font-size:clamp(56px,6vw,96px);color:var(--red);display:block}
-.steps h3{font:500 26px var(--s);margin:16px 0 8px}.steps p{color:var(--muted);margin:0;max-width:26em}
 /* footer */
 footer{background:var(--ink);color:var(--paper);margin-top:clamp(80px,10vw,160px);padding-block:80px 40px}
 footer .lab{color:var(--onink)}
@@ -129,10 +122,10 @@ footer h2{font-size:calc(clamp(56px,12vw,190px)*var(--sc));margin:16px 0 40px}
 footer .mail{font-size:clamp(22px,3vw,40px);text-underline-offset:8px}
 footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #4a4540;margin-top:72px;padding-top:24px;font:400 11px var(--m);color:var(--onink);letter-spacing:.06em}
 /* work */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 40px}
-.chip{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--ink);background:none;font:15px var(--s);cursor:pointer;color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .idx{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink)}
+.grp{margin:56px 0 12px}.grp:first-child{margin-top:16px}
+.lst.also .d{font-size:clamp(20px,2vw,28px)}.lst.also li{padding:14px 0}.lst.also a{text-decoration:none}
+@media (min-width:701px){.tile.h{grid-column:span 6}}
 .idx li{border-top:1px solid var(--ink)}
 .idx a{display:grid;grid-template-columns:48px minmax(0,4fr) minmax(0,2fr) minmax(0,2fr);gap:20px;align-items:center;padding:22px 0;text-decoration:none;transition:background .2s}
 .idx a:hover{background:var(--paper2)}.idx a:hover .nm{color:var(--red);font-style:var(--ems);font-weight:var(--emw)}
@@ -158,8 +151,6 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;b
 .story>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;border-top:1px solid var(--line);padding:32px 0}
 .story p{margin:0;font-family:var(--d);font-weight:var(--w);font-size:clamp(22px,2.4vw,34px);line-height:1.25;max-width:24em;letter-spacing:-.01em}
 .note{font:12px var(--m);color:var(--red);margin-top:12px}
-.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
-.slot{background:var(--paper2);border-radius:4px;aspect-ratio:4/3;display:grid;place-items:center;font:12px var(--m);text-align:center;padding:20px}
 .next{display:block;background:var(--indigo);color:var(--paper);text-decoration:none;padding:clamp(48px,7vw,100px) max(4vw,20px);margin-top:clamp(80px,10vw,160px)}
 .next .lab{color:var(--onink)}.next .d{font-size:calc(clamp(52px,11vw,180px)*var(--sc));margin:16px 0}.next em{color:var(--saffron)}
 .next+footer{margin-top:0}
@@ -205,7 +196,7 @@ form input:focus,form textarea:focus{outline:none;border-bottom:2px solid var(--
  .draw>div:first-child{grid-template-columns:minmax(0,1fr);row-gap:16px;margin-bottom:32px}.draw>div:first-child>*{grid-column:1!important;grid-row:auto!important}
  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tile,.tile.s{grid-column:span 12}.tile.s .cv{aspect-ratio:7/5;flex:none}
- .steps,.stats{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:minmax(0,1fr)}
  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
  .wk{grid-template-columns:minmax(0,1fr)}.wk h1,.wk p{grid-column:1}
  .idx a{grid-template-columns:36px minmax(0,1fr);row-gap:4px}.idx .ctx,.idx .res{grid-column:2}
@@ -217,7 +208,7 @@ form input:focus,form textarea:focus{outline:none;border-bottom:2px solid var(--
  .stage{grid-template-columns:minmax(0,1fr)}.name{grid-area:1/1;font-size:calc(clamp(50px,21vw,140px)*var(--sc))}.who{grid-area:2/1}.stage .nums{gap:12px 24px}.portrait{grid-area:4/1}
  .seal{width:76px;height:76px;font-size:24px;border-radius:15px}
  .feat .big{white-space:normal}
- .pics,.pics.two,.slots{grid-template-columns:minmax(0,1fr)}
+ .pics,.pics.two{grid-template-columns:minmax(0,1fr)}
  .lst li{grid-template-columns:minmax(0,1fr)}.lst .r{text-align:left}
  .cap{flex-direction:column}.cap .r{text-align:left}
 }
@@ -245,7 +236,6 @@ footer h2,footer .mail{transition:transform .1s linear}
 html.hasCur,html.hasCur *{cursor:none!important}html.hasCur input,html.hasCur textarea{cursor:text!important}
 html.hasCur .cur{display:grid}html.hasCur .pv{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise,.rv{opacity:1;transform:none}.split .w>span{transform:none}.cur{display:none!important}}
-.steps{position:relative}.steps::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,1))}
 /* intro loader: leaves by CSS alone, so a script error can't trap the visitor behind it */
 .ld{position:fixed;inset:0;z-index:60;background:var(--paper);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:40px;overflow:hidden;animation:ldout .8s cubic-bezier(.7,0,.2,1) 7s forwards}
 .handoff .name>.n1,.handoff .stage .portrait img{animation:none!important}.ld.go{pointer-events:none}
@@ -271,7 +261,7 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
 <div class="wipe" id="wipe"></div><div class="prog" id="prog"></div><div class="cur" id="cur">View</div>
 <nav class="wrap" id="nav">
  <a class="home" href="#home">Priya Shrestha</a>
- <span class="role">DIGITAL MARKETING — TOKYO</span>
+ <span class="role">CREATIVE GROWTH STRATEGIST — TOKYO</span>
  <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
  <button class="menuBtn" id="menuBtn" aria-expanded="false">Menu</button>
 </nav>
@@ -284,7 +274,7 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
   <div class="stage">
    <figure class="portrait"><div class="seal" aria-hidden="true">प्रिया<small>東京 · TYO</small></div><img src="img/portrait.webp" width="1100" height="1185" alt="Priya Shrestha in a kimono and hakama at her Keio graduation, holding a bouquet and her diploma"></figure>
    <h1 class="name d"><span class="n1">Priya</span><span class="n2">Shrestha</span></h1>
-   <p class="who">Digital marketing manager<br>Tokyo 東京 × Kathmandu</p>
+   <p class="who"><b>Creative Growth Strategist</b>Digital marketing · Paid media · <span style="white-space:nowrap">E-commerce</span></p>
     <div class="nums">
      <div><b data-count="1" data-pre="¥" data-suf="M+">¥1M+</b><small>paid media managed</small></div>
      <div><b data-count="5" data-suf=" yrs">5 yrs</b><small>across Japan &amp; Nepal</small></div>
@@ -297,38 +287,42 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
     <h2 class="tag d rise" style="animation-delay:.35s">What will people <em>stop for?</em></h2>
    </div>
    <div class="intro">
-    <p>Tokyo-based digital marketer. I run paid media on Meta and Google, grow e-commerce brands from launch, and turn campaign data into reporting teams actually read. Before the numbers, I start with a pencil.</p>
+    <p>I shape how a brand shows up digitally, then grow it through paid media, social content and creator partnerships. Five years across Japan and Nepal.</p>
     <a class="lk" href="#work">See the work <span>↓</span></a><a class="lk" href="#contact" style="color:var(--red)">Say hello <span>→</span></a>
    </div>
   </div>
+ </div>
+ <div class="wrap sec">
+  <div class="hd"><h2 class="d">Selected work<sup>(03)</sup></h2><a class="lk" href="#work">All work <span>→</span></a></div>
   <a class="feat" data-cur="view" href="#tetoteto">
-   <div class="top"><span class="lab">Featured case · Tetoteto</span><span class="lab">E-commerce growth · N&amp;S Partners</span></div>
+   <div class="top"><span class="lab">01 · Tetoteto</span><span class="lab">Brand identity &amp; e-commerce growth</span></div>
    <div class="big d">¥1.8M → ¥6.1M</div>
    <p class="sub">monthly revenue, launch to 2026</p>
-   <div class="bot"><span><b>565.8K</b>organic views on one cooking video</span><span class="pill">Read the case →</span></div>
+   <div class="bot"><span><b>1.35M</b>organic TikTok views</span><span class="pill">Read the case →</span></div>
   </a>
+  <div class="grid" id="tiles" style="margin-top:24px"></div>
  </div>
- <div class="mq" aria-hidden="true"><div><span>Paid media — E-commerce growth — Campaign strategy — CRM &amp; ROI reporting — Event marketing — Storyboarding — </span><span>Paid media — E-commerce growth — Campaign strategy — CRM &amp; ROI reporting — Event marketing — Storyboarding — </span></div></div>
  <div class="wrap sec">
-  <div class="hd"><h2 class="d">Selected work<sup>(07)</sup></h2><a class="lk" href="#work">View all projects <span>→</span></a></div>
-  <div class="grid" id="tiles"></div>
+  <div class="hd"><h2 class="d">Experience</h2></div>
+  <ul class="lst">
+   <li><span class="d">N&amp;S Partners</span><span>Marketing Manager and Researcher, Tokyo. Over ¥1M paid media on Meta and Google; led Tetoteto's marketing.</span><span class="r">Sep 2022 – now</span></li>
+   <li><span class="d">CG Holdings</span><span>Digital Marketing Specialist, Kathmandu. Suzuki Nepal accounts and campaigns across four industries.</span><span class="r">Dec 2021 – Sep 2022</span></li>
+  </ul>
+  <p class="lab" style="margin-bottom:12px">Also at N&amp;S Partners</p>
+  <ul class="lst also">
+   <li><span class="d">Code in Japan</span><span>Recruitment marketing: 350 leads at under ¥300 each</span></li>
+   <li><span class="d">Digital Gear</span><span>Events: 3,000+ booth visitors, 200+ leads</span></li>
+   <li><span class="d"><a href="#cheese">Yak Cheese →</a></span><span>Product launch: 50+ units in the first three months</span></li>
+  </ul>
  </div>
  <div class="wrap sec draw">
   <div>
-   <p class="lab">From the sketchbook</p>
+   <p class="lab">From the sketchbook · DashainVR</p>
    <h2 class="d">Before the numbers, <em>a pencil.</em></h2>
    <p style="max-width:26em;color:var(--muted)">Painted storyboard frames from my Keio thesis, DashainVR. Interviews first, then pencil thumbnails, then these.</p>
    <a class="lk" href="#dashainvr">See the whole process <span>→</span></a>
   </div>
   <div class="strip" id="strip"></div>
- </div>
- <div class="wrap sec">
-  <p class="lab" style="margin-bottom:20px">How I work</p>
-  <div class="steps">
-   <div><span class="d">01</span><h3>Listen and sketch</h3><p>Talk to the people first, then draw what would make them stop.</p></div>
-   <div><span class="d">02</span><h3>Launch and test</h3><p>Paid media on Meta and Google, creative and landing-page tests, marketplace launches.</p></div>
-   <div><span class="d">03</span><h3>Read the numbers</h3><p>GA4, Tag Manager and Clarity tracking, then CRM and ROI reporting teams actually use.</p></div>
-  </div>
  </div>
 </section>
 
@@ -337,9 +331,8 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
  <div class="wrap" style="padding-top:24px">
   <p class="lab">Index · 作品一覧</p>
   <div class="hd wk"><h1 class="d ct" style="margin:0">Work<sup style="font:400 24px var(--m);color:var(--red);vertical-align:top;letter-spacing:0">07</sup></h1>
-  <p style="max-width:26em;font-size:20px;margin:0 0 12px">Seven projects across e-commerce, recruitment, multi-brand campaigns, launches, events and research. Each one judged by what moved.</p></div>
-  <div class="chips" id="chips"></div>
-  <ul class="idx" id="idx"></ul>
+  <p style="max-width:26em;font-size:20px;margin:0 0 12px">Three projects that show how I work, the rest of my professional work, and what I make beyond it.</p></div>
+  <div id="idx"></div>
  </div>
  <div class="pv" id="pv" aria-hidden="true"></div>
 </section>
@@ -350,24 +343,41 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
   <a class="lk" href="#work"><span>←</span>&nbsp;All work</a>
   <h1 class="d ct">Tetoteto</h1>
   <p class="sub2">From launch to <em>¥6.1M a month.</em></p>
-  <div class="meta"><div><span class="lab">Client</span><p>N&amp;S Partners</p></div><div><span class="lab">Discipline</span><p>E-commerce growth</p></div><div><span class="lab">Channels</span><p>Meta · Google · Organic video</p></div><div><span class="lab">Outcome</span><p>3.4× monthly revenue</p></div></div>
+  <div class="meta"><div><span class="lab">What it is</span><p>Grocery marketplace for Nepali shoppers in Japan</p></div><div><span class="lab">My role</span><p>E-commerce Marketing Lead, N&amp;S Partners</p></div><div><span class="lab">Channels</span><p>TikTok · Instagram · Meta · Creators</p></div><div><span class="lab">Outcome</span><p>3.4× monthly revenue</p></div></div>
   <div class="cover c-red"><span class="mono">3.4×</span></div>
   <div class="sec" style="padding-top:80px">
    <p class="lab" style="margin-bottom:16px">The numbers</p>
-   <div class="stats"><div><b>¥1.8M</b><span>monthly revenue at launch</span></div><div><b style="color:var(--red)">¥6.1M</b><span>monthly revenue in 2026</span></div><div><b>565.8K</b><span>organic views on one cooking video</span></div></div>
+   <div class="stats"><div><b style="color:var(--red)">¥6.1M</b><span>monthly revenue, up from ¥1.8M</span></div><div><b>1.35M</b><span>organic TikTok views, up 350%</span></div><div><b>3.86×</b><span>return on ad spend, Meta retargeting, June 2026</span></div></div>
    <div class="bars" id="bars"><p class="lab">Monthly revenue (¥M)</p>
     <div class="bar"><span>Launch</span><i data-w="29.5"><b>1.8</b></i></div>
     <div class="bar hi"><span>2026</span><i data-w="100"><b>6.1</b></i></div></div>
   </div>
   <div class="story sec" style="padding-top:80px">
-   <div><span class="lab">The brief</span><p>Launch a new e-commerce brand and grow it month over month, with every yen of paid media accountable.</p></div>
-   <div><span class="lab">What I did</span><p>Ran paid media on Meta and Google, worked with the creative team on short-form video and landing-page tests, and owned the monthly performance review.</p></div>
-   <div><span class="lab">Result</span><p>Monthly revenue rose 3.4×, from ¥1.8M at launch to ¥6.1M in 2026. One cooking video reached 565.8K organic views.</p></div>
+   <div><span class="lab">The brief</span><p>Build Tetoteto's marketing from launch: how the brand appears online, and how shoppers and merchants come on board.</p></div>
+   <div><span class="lab">What I did</span><p>Built the brand identity with stakeholders, around how they wanted to be shown digitally. Onboarded customers through promotions on TikTok, Instagram and Meta, and creator collaborations in Japan and Nepal.</p></div>
+   <div><span class="lab">Result</span><p>Monthly revenue up 3.4×. Monthly purchasers up 87% to 493, orders up 76% to 579, and average order value almost doubled to ¥10,600.</p></div>
+   <div><span class="lab">Dashain campaign, 2025</span><p>Festival bundles with three merchants, a giveaway and loyalty points: ¥21.4M from 2,117 orders.</p></div>
+   <div><span class="lab">Creative test, 2026</span><p>Organic-style creative beat polished creative in an A/B test, on a small budget.</p></div>
   </div>
-  <p class="note">Draft copy built from her current site. Confirm details with Priya.</p>
-  <div class="slots"><div class="slot">Ad creative · 4:5</div><div class="slot">Cooking video still · 565.8K views</div></div>
  </div>
- <a class="next" data-cur="view" href="#cheese"><span class="lab">Next case</span><div class="d">Yak Cheese <em>→</em></div><span>Launching a Himalayan dog chew in Japan.</span></a>
+ <a class="next" data-cur="view" href="#cg"><span class="lab">Next case</span><div class="d">CG Holdings <em>→</em></div><span>Suzuki Nepal and campaigns across four industries.</span></a>
+</section>
+
+<!-- CG -->
+<section class="view" id="cg">
+ <div class="wrap" style="padding-top:24px">
+  <a class="lk" href="#work"><span>←</span>&nbsp;All work</a>
+  <h1 class="d ct">CG Holdings</h1>
+  <p class="sub2">Many brands, <em>across platforms.</em></p>
+  <div class="meta"><div><span class="lab">My role</span><p>Digital Marketing Specialist</p></div><div><span class="lab">When</span><p>Dec 2021 – Sep 2022</p></div><div><span class="lab">Industries</span><p>Automotive · Hospitality · Beverages · Petroleum</p></div><div><span class="lab">Outcome</span><p>+28% reach and engagement across my CG work</p></div></div>
+  <div class="cover c-ink"><span class="mono">+28%</span></div>
+  <div class="story sec" style="padding-top:80px">
+   <div><span class="lab">The brief</span><p>Handle the Suzuki Nepal accounts across platforms, and deliver campaigns for Nepal's largest multinational conglomerate.</p></div>
+   <div><span class="lab">What I did</span><p>Sharpened content and audience targeting with creative and sales teams on launches and lead generation. Set up shared CRM and ROI tracking so business units could compare results like for like.</p></div>
+   <div><span class="lab">Result</span><p>Across my work at CG, digital reach and engagement grew 28%. I also trained incoming interns on brand guidelines and tone of voice.</p></div>
+  </div>
+ </div>
+ <a class="next" data-cur="view" href="#dashainvr"><span class="lab">Next case</span><div class="d">DashainVR <em>→</em></div><span>Storytelling in VR, from interviews to painted frames.</span></a>
 </section>
 
 <!-- CHEESE -->
@@ -386,9 +396,8 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
    <div class="phase"><div><span class="d">03</span><h3>Social ad</h3><p>An English creative that sends dog owners to order in the Tetoteto app.</p></div>
     <div class="pics one"><figure><img src="img/cheese-ad.webp" width="1080" height="1350" style="height:auto;--ar:1080/1350;max-width:520px" alt="Ad of a golden retriever chewing a cheese stick beside the product pouch and the Tetoteto app" loading="lazy"><figcaption>Dog chew (churpi) ad</figcaption></figure></div></div>
   </div>
-  <p class="note">Descriptions are my reading of the materials. Confirm the brand and her role with Priya.</p>
  </div>
- <a class="next" data-cur="view" href="#dashainvr"><span class="lab">Next case</span><div class="d">DashainVR <em>→</em></div><span>Research and storyboarding, from interviews to painted frames.</span></a>
+ <a class="next" data-cur="view" href="#tetoteto"><span class="lab">Next case</span><div class="d">Tetoteto <em>→</em></div><span>E-commerce growth, from launch to ¥6.1M a month.</span></a>
 </section>
 
 <!-- DASHAINVR -->
@@ -397,7 +406,7 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
   <a class="lk" href="#work"><span>←</span>&nbsp;All work</a>
   <h1 class="d ct">DashainVR</h1>
   <p class="sub2">Bringing Dashain home, <em>for Nepali families in Japan.</em></p>
-  <div class="meta"><div><span class="lab">Context</span><p>Keio University, Master of Media Design thesis</p></div><div><span class="lab">Format</span><p>VR experience for Meta Quest 3</p></div><div><span class="lab">My part</span><p>Research, storyboard, illustration</p></div><div><span class="lab">Code</span><p>GitHub repo (link to add)</p></div></div>
+  <div class="meta"><div><span class="lab">Context</span><p>Keio University, Master of Media Design thesis</p></div><div><span class="lab">Format</span><p>VR experience for Meta Quest 3</p></div><div><span class="lab">My part</span><p>Research, storyboard, illustration</p></div><div><span class="lab">Year</span><p>2025</p></div></div>
   <video controls playsinline preload="none" poster="img/dashain-poster.webp" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:4px;background:#000" aria-label="DashainVR demo video, under two minutes, with on-screen captions"><source src="video/dashainvr.mp4" type="video/mp4"></video>
   <div class="sec" style="padding-top:80px">
    <div class="phase"><div><span class="d">01</span><h3>Listen</h3><p>Interviews with Nepali people living in Japan: how connected they feel to their culture, what they keep doing, and what they miss.</p></div>
@@ -407,7 +416,6 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
    <div class="phase"><div><span class="d">03</span><h3>Paint</h3><p>The finished frames that set the look of the VR scenes.</p></div>
     <div class="pics two" id="frames"></div></div>
   </div>
-  <p class="note">Captions are my reading of the frames. Confirm with Priya.</p>
  </div>
  <a class="next" data-cur="view" href="#tetoteto"><span class="lab">Next case</span><div class="d">Tetoteto <em>→</em></div><span>E-commerce growth, from launch to ¥6.1M a month.</span></a>
 </section>
@@ -418,16 +426,16 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
   <div>
    <p class="lab">About · 自己紹介</p>
    <h1 class="d">I'm Priya. I work out what makes people <em>stop,</em> then prove it with numbers.</h1>
-   <div class="bio"><p>Tokyo-based digital marketer with five years across Japan and Nepal. At N&amp;S Partners I managed over ¥1M in paid media on Meta and Google, and worked with creative teams, agencies and regional partners from brief to performance review.</p>
+   <div class="bio"><p>Creative growth strategist and digital marketer in Tokyo, with five years across Japan and Nepal. At N&amp;S Partners I managed over ¥1M in paid media on Meta and Google, and worked with creative teams, agencies and regional partners from brief to performance review.</p>
    <p>I also draw. My Keio thesis started with interviews and a sketchbook, and I still storyboard ideas before I brief them.</p></div>
   </div>
   <figure class="ph"><img src="img/portrait.webp" width="1100" height="1185" style="height:auto" alt="Priya Shrestha at her Keio graduation, holding a bouquet and her diploma"></figure>
  </div>
  <div class="wrap sec">
   <p class="lab" style="margin-bottom:12px">Experience</p>
-  <ul class="lst"><li><span class="d">N&amp;S Partners</span><span>Digital marketing · ¥1M+ paid media</span><span class="r">[dates]</span></li><li><span class="d">CG Holdings</span><span>Digital campaigns, four industries</span><span class="r">[dates]</span></li><li><span class="d">Digital Gear</span><span>Event marketing · Tokyo Game Show</span><span class="r">[dates]</span></li></ul>
+  <ul class="lst"><li><span class="d">N&amp;S Partners</span><span>Marketing Manager and Researcher</span><span class="r">Sep 2022 – now</span></li><li><span class="d">CG Holdings</span><span>Digital Marketing Specialist</span><span class="r">Dec 2021 – Sep 2022</span></li></ul>
   <p class="lab" style="margin-bottom:12px">Education &amp; certification</p>
-  <ul class="lst"><li><span class="d">Keio University</span><span>Master of Media Design</span><span class="r">Japan</span></li><li><span class="d">Siam University</span><span>BBA, Finance and Banking</span><span class="r">Thailand</span></li><li><span class="d">Google Skillshop</span><span>Google Ads Search Professional</span><span class="r">2026</span></li></ul>
+  <ul class="lst"><li><span class="d">Keio University</span><span>Master of Media Design</span><span class="r">Japan · 2025</span></li><li><span class="d">Siam University</span><span>BBA, Finance and Banking</span><span class="r">Thailand · 2020</span></li><li><span class="d">Google Skillshop</span><span>Google Ads Search Professional</span><span class="r">2026</span></li></ul>
   <p class="lab" style="margin-bottom:12px">Toolkit</p>
   <div class="tools"><span>GA4</span><span>Google Tag Manager</span><span>Microsoft Clarity</span><span>Meta Ads</span><span>Google Ads</span><span>Excel</span><span>Conversion tracking</span><span>CRM &amp; ROI reporting</span><span>Storyboarding</span><span>Illustration</span></div>
  </div>
@@ -471,13 +479,14 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
 <script>
 {
 const P=[
- {id:'tetoteto',no:'01',nm:'Tetoteto',cat:'E-commerce growth',ctx:'N&S Partners',res:'3.4× monthly revenue',f:'Growth',c:'c-red',big:'3.4×',mono:1},
- {id:'',no:'02',nm:'Code in Japan',cat:'Recruitment marketing',ctx:'Funnel case study',res:'First contact → consultation',f:'Campaigns',c:'c-indigo',big:'First contact to consultation.'},
- {id:'',no:'03',nm:'CG Holdings',cat:'Digital campaigns',ctx:'Auto · Hospitality · Beverage · Petroleum',res:'+28% reach & engagement',f:'Campaigns',c:'c-sand',big:'+28%',mono:1},
- {id:'cheese',img:'img/cheese-cover.webp',alt:'A golden retriever chewing a Himalayan cheese stick beside the product pouch',no:'04',nm:'Himalayan Yak Cheese',cat:'Product launch',ctx:'Amazon · Rakuten · Mercari',res:'50+ units in 3 months',f:'Launch',c:'c-saffron',big:'50+ units in 3 months'},
- {id:'',no:'05',nm:'Digital Gear',cat:'Event marketing',ctx:'Tokyo Game Show',res:'Tokyo · Osaka · Shanghai',f:'Events',c:'c-ink',big:'Tokyo · Osaka · Shanghai'},
- {id:'dashainvr',no:'06',nm:'DashainVR',cat:'Research · storyboard',ctx:'Keio University thesis',res:'Interviews → sketches → VR',f:'Research',img:'img/frame-swing.jpg',alt:'Painted frame: a child on a tall bamboo swing under a blue sky'},
- {id:'',no:'07',nm:'Remittance',cat:'Spec campaign',ctx:'20-second Reel concept',res:'Japan → Nepal, one transfer',f:'Campaigns',c:'c-sand',big:'20 seconds, two countries.'}];
+ {id:'tetoteto',g:0,nm:'Tetoteto',cat:'Brand identity & e-commerce growth',ctx:'N&S Partners',res:'3.4× monthly revenue',c:'c-red',big:'3.4×',mono:1},
+ {id:'cg',g:0,nm:'CG Holdings',cat:'Cross-platform campaigns',ctx:'Suzuki Nepal and more',res:'+28% reach & engagement',c:'c-ink',big:'+28%',mono:1},
+ {id:'dashainvr',g:0,nm:'DashainVR',cat:'Immersive storytelling',ctx:'Keio University thesis',res:'Interviews → sketches → VR',img:'img/frame-swing.jpg',alt:'Painted frame: a child on a tall bamboo swing under a blue sky'},
+ {id:'',g:1,nm:'Code in Japan',cat:'Recruitment marketing',ctx:'N&S Partners',res:'350 leads under ¥300 each',c:'c-indigo',big:'350 leads'},
+ {id:'',g:1,nm:'Digital Gear',cat:'Event marketing',ctx:'Tokyo Game Show',res:'3,000+ booth visitors',c:'c-sand',big:'Tokyo · Osaka · Shanghai'},
+ {id:'cheese',g:1,nm:'Himalayan Yak Cheese',cat:'Product launch',ctx:'Amazon · Rakuten · Mercari',res:'50+ units in 3 months',img:'img/cheese-cover.webp',alt:'A golden retriever chewing a Himalayan cheese stick beside the product pouch'},
+ {id:'',g:2,nm:'Remittance',cat:'Spec campaign',ctx:'20-second Reel concept',res:'Japan → Nepal, one transfer',c:'c-sand',big:'20 seconds, two countries.'}];
+P.forEach((p,i)=>p.no='0'+(i+1));
 const FR=[['frame-lights','Lights strung across the street at festival time'],['frame-tika','Receiving tika and a blessing'],['frame-cards','The family around a game of cards'],['frame-swing','A kite and the bamboo swing']];
 const FONTS=[
  {id:'kalnia',nm:'Kalnia',note:'Current · rare, inky contrast',v:{d:"'Kalnia',Georgia,serif",w1:700,w2:300,w:400,emw:600,ems:'normal',n2s:'normal',sc:1,tr:'-.03em',st:'100%'}},
@@ -489,18 +498,12 @@ const FONTS=[
  {id:'archivo',nm:'Archivo Expanded',note:'Heavy grotesque, poster energy',v:{d:"'Archivo',system-ui,sans-serif",w1:800,w2:400,w:800,emw:800,ems:'normal',n2s:'normal',sc:.72,tr:'-.03em',st:'125%'}}];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const href=p=>p.id?'#'+p.id:'#work';
-// home tiles
-const pick=[P[1],P[2],P[3],P[5]];
-$('#tiles').innerHTML=pick.map((p,i)=>`<a data-cur="view" class="tile ${i==1||i==2?'s':''}" href="${href(p)}">${p.img?`<div class="cv img"><img src="${p.img}" alt="${esc(p.alt||'Painted storyboard frame from '+p.nm)}"><span class="lab">${p.no} / ${esc(p.cat)}</span></div>`:`<div class="cv ${p.c}"><span class="lab">${p.no} / ${esc(p.cat)}</span><span class="${p.mono?'mono':'t d'}">${esc(p.big)}</span></div>`}<div class="cap"><div><b>${esc(p.nm)}</b><span class="lab">${esc(p.ctx)}</span></div><span class="r">${esc(p.res)}</span></div></a>`).join('');
+// home tiles: the two selected projects under the Tetoteto feature
+$('#tiles').innerHTML=['cg','dashainvr'].map(id=>P.find(p=>p.id==id)).map(p=>`<a data-cur="view" class="tile h" href="#${p.id}">${p.img?`<div class="cv img"><img src="${p.img}" alt="${esc(p.alt)}"><span class="lab">${p.no} / ${esc(p.cat)}</span></div>`:`<div class="cv ${p.c}"><span class="lab">${p.no} / ${esc(p.cat)}</span><span class="mono">${esc(p.big)}</span></div>`}<div class="cap"><div><b>${esc(p.nm)}</b><span class="lab">${esc(p.ctx)}</span></div><span class="r">${esc(p.res)}</span></div></a>`).join('');
 $('#strip').innerHTML=FR.map(f=>`<figure><img src="img/${f[0]}.jpg" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join('');
 $('#frames').innerHTML=FR.map(f=>`<figure><img src="img/${f[0]}.jpg" style="--ar:1.12" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join('');
-// work index
-const cats=['All','Growth','Campaigns','Launch','Events','Research'];let cur='All';
-const drawIdx=()=>{$('#idx').innerHTML=P.filter(p=>cur=='All'||p.f==cur).map((p,i)=>`<li style="--i:${i}"><a data-cur="view" href="${href(p)}" data-no="${p.no}"><span class="no">${p.no}</span><span class="nm d">${esc(p.nm)}</span><span class="ctx">${esc(p.cat)}<br>${esc(p.ctx)}</span><span class="res">${esc(p.res)}${p.id?'':'<br><span style="color:var(--muted)">Case study to come</span>'}</span></a></li>`).join('')};
-$('#chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==cur}" data-c="${c}">${c}</button>`).join('');
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x==b));drawIdx()});
-drawIdx();
+// work index, grouped so paid work and passion work never mix
+$('#idx').innerHTML=['Selected work','Other professional work','Beyond work'].map((title,g)=>`<p class="lab grp">${title}</p><ul class="idx">${P.filter(p=>p.g==g).map((p,i)=>`<li style="--i:${i}"><a ${p.id?`data-cur="view" href="#${p.id}"`:''} data-no="${p.no}"><span class="no">${p.no}</span><span class="nm d">${esc(p.nm)}</span><span class="ctx">${esc(p.cat)}<br>${esc(p.ctx)}</span><span class="res">${esc(p.res)}</span></a></li>`).join('')}</ul>`).join('');
 const pv=$('#pv'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 if(fine){$('#idx').addEventListener('mouseover',e=>{const a=e.target.closest('a[data-no]');if(!a)return;const p=P.find(x=>x.no==a.dataset.no);pv.className='pv on '+(p.c||'');pv.innerHTML=p.img?`<img src="${p.img}" alt="">`:`<span class="lab" style="color:inherit">${p.no} / ${esc(p.cat)}</span><span class="${p.mono?'':'d'}" style="${p.mono?'font:400 96px/1 var(--m);letter-spacing:-.06em':'font-size:44px'}">${esc(p.big)}</span>`});
  $('#idx').addEventListener('mouseleave',()=>pv.classList.remove('on'));
@@ -513,10 +516,10 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)retu
  const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1200)),v=to*(1-Math.pow(1-k,3));el.textContent=pre+v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
 const watch=()=>{$$('.view.on [data-count], .view.on .bar i').forEach(el=>io.observe(el))};
 // router
-const views=['home','work','tetoteto','cheese','dashainvr','about','contact'];let first=true;
+const views=['home','work','tetoteto','cg','cheese','dashainvr','about','contact'];let first=true;
 const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'home';
  const show=()=>{$$('.view').forEach(s=>s.classList.toggle('on',s.id==v));document.body.classList.toggle('dark',v=='contact');$('#foot').style.display=v=='contact'?'none':'';
-  $$('nav .links a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+v||['tetoteto','cheese','dashainvr'].includes(v)&&a.getAttribute('href')=='#work'));
+  $$('nav .links a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+v||['tetoteto','cg','cheese','dashainvr'].includes(v)&&a.getAttribute('href')=='#work'));
   $('#nav').classList.remove('open');scrollTo(0,0);$$('video').forEach(x=>x.pause());watch();pv.classList.remove('on')};
  const w=$('#wipe');if(first||matchMedia('(prefers-reduced-motion:reduce)').matches){show();first=false;return}
  w.classList.remove('go');void w.offsetWidth;w.classList.add('go');setTimeout(show,250)};
@@ -565,25 +568,22 @@ const split=el=>{if(el.dataset.sp)return;el.dataset.sp=1;let i=0;const walk=n=>{
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
 const reveal=()=>{if(RM)return;
  $$('.hd h2, .draw h2, footer h2, .ct, .sub2, .ab h1, #contact h1, .next .d, .tag').forEach(el=>{split(el);if(!el.classList.contains('in'))rio.observe(el)});
- [['.tile',''],['.steps>div',''],['.phase',''],['.stats>div',''],['.story>div',''],['.lst li',''],['.strip figure',''],['.meta',''],['.slot',''],['.feat',''],['.intro',''],['.tools span',''],['.cgrid>*','']].forEach(([q])=>{$$(q).forEach(el=>{if(el.classList.contains('rv'))return;el.classList.add('rv');const sib=[...el.parentElement.children].filter(x=>x.matches(q));el.style.setProperty('--i',Math.min(sib.indexOf(el),8));rio.observe(el)})})};
+ [['.tile',''],['.phase',''],['.stats>div',''],['.story>div',''],['.lst li',''],['.strip figure',''],['.meta',''],['.feat',''],['.intro',''],['.tools span',''],['.cgrid>*','']].forEach(([q])=>{$$(q).forEach(el=>{if(el.classList.contains('rv'))return;el.classList.add('rv');const sib=[...el.parentElement.children].filter(x=>x.matches(q));el.style.setProperty('--i',Math.min(sib.indexOf(el),8));rio.observe(el)})})};
 reveal();addEventListener('hashchange',()=>setTimeout(reveal,300));
 // scroll depth. offsetTop ignores transforms, so moving an element can't feed back into its own progress
 const clamp=v=>Math.max(0,Math.min(1,v));
 const inView=el=>{let t=-scrollY;for(let n=el;n;n=n.offsetParent)t+=n.offsetTop;const p=clamp((innerHeight-t)/(innerHeight*.55));return p*(2-p)};
 const depth=()=>{
- for(const el of $$('.view.on .sec, .view.on .mq, .view.on .next')){const k=1-inView(el);el.style.opacity=k?(1-.85*k).toFixed(3):'';el.style.transform=k?`perspective(1200px) translate3d(0,${(k*90).toFixed(1)}px,${(-k*240).toFixed(1)}px) rotateX(${(k*8).toFixed(2)}deg)`:''}
+ for(const el of $$('.view.on .sec, .view.on .next')){const k=1-inView(el);el.style.opacity=k?(1-.85*k).toFixed(3):'';el.style.transform=k?`perspective(1200px) translate3d(0,${(k*90).toFixed(1)}px,${(-k*240).toFixed(1)}px) rotateX(${(k*8).toFixed(2)}deg)`:''}
  for(const el of $$('.view.on .feat'))el.style.scale=(.86+.14*inView(el)).toFixed(3);
- for(const el of $$('.view.on .steps'))el.style.setProperty('--p',inView(el).toFixed(3));
  const st=$('.view.on .stage'),q=innerWidth>700?clamp(scrollY/(innerHeight*.9)):0;if(st){st.style.scale=(1-.12*q).toFixed(3);st.style.opacity=(1-.75*q).toFixed(3)}};
 // parallax layers (uses CSS translate so it composes with other transforms)
 const layers=[['.feat .big',-.08],['.next .d',-.06],['.ab .ph',-.08],['.cover .mono',-.1]];
-let lastY=scrollY,vel=0,mx=0;
-const mqEl=$('.mq div');if(mqEl&&!RM)mqEl.style.animation='none';
-const tick=()=>{const y=scrollY,vh=innerHeight;vel+=((y-lastY)-vel)*.12;lastY=y;
+const tick=()=>{const y=scrollY,vh=innerHeight;
  const max=document.documentElement.scrollHeight-vh;$('#prog').style.transform=`scaleX(${max>0?y/max:0})`;
  if(!RM){depth();$('.seal').style.rotate=`${(y*.06).toFixed(1)}deg`;for(const [q,k] of layers)for(const el of document.querySelectorAll('.view.on '+q)){const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;const dt=r.top+y,c=dt<vh*.8?-y:Math.max(-vh,Math.min(vh,r.top+r.height/2-vh/2));el.style.translate=`0 ${(c*k).toFixed(1)}px`}
   const f=$('footer');if(f.style.display!='none'){const r=f.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh-r.top)/r.height));f.querySelector('h2').style.translate=`0 ${((1-p)*120).toFixed(1)}px`}
-  if(mqEl){mx-=1+Math.abs(vel)*.6;const half=mqEl.scrollWidth/2;if(-mx>half)mx+=half;mqEl.style.transform=`translateX(${mx}px) skewX(${Math.max(-12,Math.min(12,-vel*.4)).toFixed(2)}deg)`}}
+ }
  requestAnimationFrame(tick)};requestAnimationFrame(tick);
 // weighted wheel scrolling. Wheel and trackpad only: touch, keys and the scrollbar stay native
 if(FINE&&!RM){let goal=0,pos=0,last=0,then=0,run=0;
@@ -595,16 +595,16 @@ if(FINE&&!RM){let goal=0,pos=0,last=0,then=0,run=0;
   goal=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,goal+e.deltaY*(e.deltaMode?32:1)*.75))},{passive:false})}
 // cursor
 if(FINE&&!RM){document.documentElement.classList.add('hasCur');const c=$('#cur');
- addEventListener('mousemove',e=>{c.style.translate=`${e.clientX}px ${e.clientY}px`;const t=e.target.closest('[data-cur],a,button,label,.chip');c.classList.toggle('view',!!(t&&t.dataset.cur=='view'));c.classList.toggle('link',!!t&&!(t.dataset.cur=='view'))});
+ addEventListener('mousemove',e=>{c.style.translate=`${e.clientX}px ${e.clientY}px`;const t=e.target.closest('[data-cur],a[href],button,label');c.classList.toggle('view',!!(t&&t.dataset.cur=='view'));c.classList.toggle('link',!!t&&!(t.dataset.cur=='view'))});
  addEventListener('mousedown',()=>c.classList.add('down'));addEventListener('mouseup',()=>c.classList.remove('down'));
  document.addEventListener('mouseleave',()=>c.style.opacity=0);document.addEventListener('mouseenter',()=>c.style.opacity=1);
  const pic=$('.portrait img');addEventListener('mousemove',e=>{pic.style.translate=`${((.5-e.clientX/innerWidth)*18).toFixed(1)}px 0`});
  addEventListener('mousemove',e=>$$('.name>span').forEach(n=>{const r=n.getBoundingClientRect();n.style.setProperty('--mx',e.clientX-r.left+'px');n.style.setProperty('--my',e.clientY-r.top+'px')}));
  // magnetic buttons
- const magnet=()=>$$('.btn,.pill,.menuBtn,#tpBtn,.arrows button,.chip').forEach(b=>{if(b.dataset.mg)return;b.dataset.mg=1;b.classList.add('mag');b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left-r.width/2)*.3).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*.35).toFixed(1)}px`});b.addEventListener('mouseleave',()=>b.style.translate='0 0')});magnet();
+ const magnet=()=>$$('.btn,.pill,.menuBtn,#tpBtn').forEach(b=>{if(b.dataset.mg)return;b.dataset.mg=1;b.classList.add('mag');b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left-r.width/2)*.3).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*.35).toFixed(1)}px`});b.addEventListener('mouseleave',()=>b.style.translate='0 0')});magnet();
  // 3D tilt on covers
  document.addEventListener('mousemove',e=>{const t=e.target.closest('.tile');$$('.tile .cv').forEach(cv=>{if(!t||!t.contains(cv)){cv.style.setProperty('--rx','0deg');cv.style.setProperty('--ry','0deg')}});if(!t)return;const cv=t.querySelector('.cv'),r=cv.getBoundingClientRect();cv.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*10).toFixed(2)+'deg');cv.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*8).toFixed(2)+'deg')});}
-const csView=()=>document.body.classList.toggle('cs',['tetoteto','cheese','dashainvr'].includes(location.hash.slice(1)));addEventListener('hashchange',()=>setTimeout(csView,260));csView();
+const csView=()=>document.body.classList.toggle('cs',['tetoteto','cg','cheese','dashainvr'].includes(location.hash.slice(1)));addEventListener('hashchange',()=>setTimeout(csView,260));csView();
 }
 </script>
 </body>
