@@ -38,6 +38,10 @@ nav .home{font:500 18px var(--s);text-decoration:none;margin-inline-end:auto;min
 nav .role{font:400 11px var(--m);letter-spacing:.06em;color:var(--muted);margin-inline-end:auto}
 nav .links a{margin-inline-start:28px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+nav .links a.dl{border:1px solid currentColor;border-radius:22px;padding:0 18px}nav .links a.dl:hover{background:var(--red);border-color:var(--red);color:var(--paper)}
+/* header and footer share one 3-column line, so the middle items sit at the true page centre */
+@media (min-width:1101px){nav{display:grid;grid-template-columns:1fr auto 1fr}nav .home{justify-self:start}nav .role{margin:0}nav .links{justify-self:end}}
+@media (min-width:701px) and (max-width:1100px){nav .role{display:none}}
 .menuBtn{display:none;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--paper);border:0;font:500 15px var(--s)}
 .dark nav{background:var(--ink);color:var(--paper)}.dark nav .role{color:var(--onink)}.dark .menuBtn{background:var(--paper);color:var(--ink)}
 /* views */
@@ -134,6 +138,7 @@ footer .lab{color:var(--onink)}
 footer h2{font-size:calc(clamp(56px,12vw,190px)*var(--sc));margin:16px 0 40px}
 footer .mail{font-size:clamp(22px,3vw,40px);text-underline-offset:8px}
 footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #4a4540;margin-top:72px;padding-top:24px;font:400 11px var(--m);color:var(--onink);letter-spacing:.06em}
+@media (min-width:701px){footer .row{display:grid;grid-template-columns:1fr auto 1fr}footer .row>:last-child{justify-self:end}}
 /* work */
 .idx{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink)}
 .bar i{min-width:48px}
@@ -210,7 +215,7 @@ form input:focus,form textarea:focus{outline:none;border-bottom:2px solid var(--
 @media (max-width:700px){
  nav .role,nav .links{display:none}.menuBtn{display:block}
  nav.open .links{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--paper);color:var(--ink);padding:12px 20px 24px;border-bottom:1px solid var(--ink)}
- nav.open .links a{margin:0;font-size:28px;font-family:var(--d)}
+ nav.open .links a{margin:0;font-size:28px;font-family:var(--d)}nav.open .links a.dl{align-self:flex-start;margin-top:12px;font:500 15px var(--s)}
  .stage{grid-template-columns:minmax(0,1fr)}.name{grid-area:1/1;font-size:calc(clamp(50px,21vw,140px)*var(--sc))}.who{grid-area:2/1}.portrait{grid-area:3/1}.peek{grid-area:4/1;margin-top:16px}
  .seal{width:76px;height:76px;font-size:24px;border-radius:15px}
  .feat .big{white-space:normal}
@@ -268,7 +273,7 @@ if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=docume
 <nav class="wrap" id="nav">
  <a class="home" href="#home">Priya Shrestha</a>
  <span class="role">CREATIVE GROWTH STRATEGIST — TOKYO</span>
- <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+ <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a class="dl" href="cv/Priya_Shrestha_CV.pdf" download>Download CV ↓</a></div>
  <button class="menuBtn" id="menuBtn" aria-expanded="false">Menu</button>
 </nav>
 
