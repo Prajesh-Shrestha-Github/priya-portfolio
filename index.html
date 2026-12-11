@@ -505,7 +505,7 @@ if(fine){$('#idx').addEventListener('mouseover',e=>{const a=e.target.closest('a[
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);
  if(el.dataset.w){el.style.width=el.dataset.w+'%';return}
  const to=+el.dataset.count,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now()+(el.closest('.stage')?800:0);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now();
  const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1200)),v=to*(1-Math.pow(1-k,3));el.textContent=pre+v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
 const watch=()=>{$$('.view.on [data-count], .view.on .bar i').forEach(el=>io.observe(el))};
 // router
@@ -570,7 +570,7 @@ const depth=()=>{
  for(const el of $$('.view.on .sec, .view.on .mq, .view.on .next')){const k=1-inView(el);el.style.opacity=k?(1-.85*k).toFixed(3):'';el.style.transform=k?`perspective(1200px) translate3d(0,${(k*90).toFixed(1)}px,${(-k*240).toFixed(1)}px) rotateX(${(k*8).toFixed(2)}deg)`:''}
  for(const el of $$('.view.on .feat'))el.style.scale=(.86+.14*inView(el)).toFixed(3);
  for(const el of $$('.view.on .steps'))el.style.setProperty('--p',inView(el).toFixed(3));
- const st=$('.view.on .stage'),q=clamp(scrollY/(innerHeight*.9));if(st){st.style.scale=(1-.12*q).toFixed(3);st.style.opacity=(1-.75*q).toFixed(3)}};
+ const st=$('.view.on .stage'),q=innerWidth>700?clamp(scrollY/(innerHeight*.9)):0;if(st){st.style.scale=(1-.12*q).toFixed(3);st.style.opacity=(1-.75*q).toFixed(3)}};
 // parallax layers (uses CSS translate so it composes with other transforms)
 const layers=[['.feat .big',-.08],['.next .d',-.06],['.ab .ph',-.08],['.cover .mono',-.1]];
 let lastY=scrollY,vel=0,mx=0;
