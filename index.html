@@ -522,7 +522,7 @@ const reveal=()=>{if(RM)return;
  [['.tile',''],['.steps>div',''],['.phase',''],['.stats>div',''],['.story>div',''],['.lst li',''],['.strip figure',''],['.meta',''],['.slot',''],['.feat',''],['.intro',''],['.tools span',''],['.cgrid>*','']].forEach(([q])=>{$$(q).forEach(el=>{if(el.classList.contains('rv'))return;el.classList.add('rv');const sib=[...el.parentElement.children].filter(x=>x.matches(q));el.style.setProperty('--i',Math.min(sib.indexOf(el),8));rio.observe(el)})})};
 reveal();addEventListener('hashchange',()=>setTimeout(reveal,300));
 // parallax layers (uses CSS translate so it composes with other transforms)
-const layers=[['.feat .big',-.08],['.steps .d',.18],['.next .d',-.06],['.ab .ph',-.08],['.cover .mono',-.1],['.phase .d',.15]];
+const layers=[['.feat .big',-.08],['.next .d',-.06],['.ab .ph',-.08],['.cover .mono',-.1]];
 let lastY=scrollY,vel=0,mx=0;
 const mqEl=$('.mq div');if(mqEl&&!RM)mqEl.style.animation='none';
 const tick=()=>{const y=scrollY,vh=innerHeight;vel+=((y-lastY)-vel)*.12;lastY=y;
