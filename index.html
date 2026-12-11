@@ -246,9 +246,28 @@ html.hasCur .cur{display:grid}html.hasCur .pv{display:none}
 <div class="wipe" id="wipe"></div><div class="prog" id="prog"></div><div class="cur" id="cur">View</div>
 <nav class="wrap" id="nav">
  <a class="home" href="#home">Priya Shrestha</a>
+/* intro loader: leaves by CSS alone, so a script error can't trap the visitor behind it */
+.ld{position:fixed;inset:0;z-index:60;background:var(--paper);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:40px;overflow:hidden;animation:ldout .8s cubic-bezier(.7,0,.2,1) 7s forwards}
+.handoff .name>.n1,.handoff .stage .portrait img{animation:none!important}.ld.go{pointer-events:none}
+@keyframes ldout{to{transform:translateY(-100%);visibility:hidden}}
+.ld p{margin:0}.ld>div{align-self:center}
+.ld .hi{font-size:calc(clamp(48px,8.4vw,150px)*var(--sc))}.ld .jp{font:400 clamp(20px,2.8vw,44px)/1.5 'Noto Sans JP',sans-serif;color:var(--muted);margin-top:24px}
+.ld span{display:inline-block;white-space:pre;animation:ldch .7s cubic-bezier(.34,1.4,.5,1) calc(.15s + var(--i)*55ms) both}.ld .jp span{animation-delay:calc(1s + var(--i)*60ms)}.ld .red{color:var(--red);display:block;width:max-content;white-space:nowrap;font-weight:var(--w1);transform-origin:0 0}
+@keyframes ldch{from{opacity:0;transform:translateY(.6em) rotate(8deg)}}
+.ld img{align-self:end;justify-self:start;max-width:100%;max-height:86svh;transform-origin:0 0;animation:portrait 1.2s cubic-bezier(.16,1,.3,1) .5s both}
+.ld i{position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--red);transform-origin:0 50%;animation:draw 2.8s cubic-bezier(.5,0,.2,1) both}
+@media (max-width:700px){.ld{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}.ld img{max-height:55svh;justify-self:center}}
+/* reload: her storyboard frames dealt onto the page */
+.ld.re{grid-template-columns:100%;place-items:center}
+.ld.re img{grid-area:1/1;align-self:center;justify-self:center;width:min(66vw,460px);max-height:none;aspect-ratio:1.12;object-fit:cover;background:#fff;border:10px solid #fff;box-shadow:0 18px 40px rgba(20,18,16,.18);rotate:var(--r);transform-origin:50% 50%;animation:deal .4s cubic-bezier(.16,1,.3,1) calc(var(--i)*.18s) both}
+@keyframes deal{from{opacity:0;translate:0 -55vh;rotate:calc(var(--r)*4)}}
+@media (prefers-reduced-motion:reduce){.ld{display:none}}
  <span class="role">DIGITAL MARKETING — TOKYO</span>
  <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
  <button class="menuBtn" id="menuBtn" aria-expanded="false">Menu</button>
+<div class="ld wrap" id="ld" aria-hidden="true"><div><p class="hi d" id="ldEn">Hi, I'm <b class="red">Priya</b></p><p class="jp" id="ldJp" lang="ja">こんにちは、プリヤです</p></div><img src="img/portrait.webp" alt=""><i></i></div>
+<script>/* before first paint, so a reload never flashes the greeting */
+if(performance.getEntriesByType('navigation')[0]?.type=='reload'){const l=document.getElementById('ld');l.className='ld re';l.innerHTML=['lights','tika','cards','swing'].map((n,i)=>`<img src="img/frame-${n}.jpg" alt="" style="--i:${i};--r:${[-9,6,-3,2][i]}deg">`).join('')}</script>
 </nav>
 
 <main>
@@ -497,7 +516,32 @@ const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'home';
   $('#nav').classList.remove('open');scrollTo(0,0);$$('video').forEach(x=>x.pause());watch();pv.classList.remove('on')};
  const w=$('#wipe');if(first||matchMedia('(prefers-reduced-motion:reduce)').matches){show();first=false;return}
  w.classList.remove('go');void w.offsetWidth;w.classList.add('go');setTimeout(show,250)};
-addEventListener('hashchange',route);route();
+// loader: split the greeting into letters, then start the page as the loader lifts so the hero animates in view
+const ld=$('#ld');
+const reloaded=ld.classList.contains('re');
+for(const line of [$('#ldEn'),$('#ldJp')].filter(Boolean)){let i=0;const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType!=3)return walk(c);c.replaceWith(...[...c.textContent].map(ch=>{const s=document.createElement('span');s.textContent=ch;s.style.setProperty('--i',i++);return s}))});walk(line)}
+// on the home page the loader's photo and "Priya" fly into their hero positions; elsewhere the loader just lifts
+const textBox=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()};
+const handoff=()=>{
+ const n1=$('.name>.n1'),pic=$('.stage .portrait img'),ease={duration:1100,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'};
+ const fly=(el,from,x,y,k)=>{const o=el.getBoundingClientRect();return el.animate({transform:['none',`translate(${x-o.left-(from.left-o.left)*k}px,${y-o.top-(from.top-o.top)*k}px) scale(${k})`]},ease)};
+ const img=ld.querySelector('img'),red=ld.querySelector('.red');img.style.animation='none';
+ ld.style.animation='none';ld.classList.add('go');n1.style.visibility=pic.style.visibility='hidden';
+ // hero photo is object-fit:contain at left bottom, so work out where the picture itself sits
+ const b=pic.getBoundingClientRect(),i=img.getBoundingClientRect(),w=Math.min(b.width,b.height*i.width/i.height),h=w*i.height/i.width;
+ fly(img,i,b.left,b.bottom-h,w/i.width);
+ const a=textBox(red),z=textBox(n1);fly(red,a,z.left,z.top,z.width/a.width);
+ red.animate({color:['#B83D18','#141210']},ease);
+ for(const el of [ld.querySelector('i'),$('#ldJp'),...[...$('#ldEn').children].filter(c=>c!=red.parentElement&&c!=red)])el.animate({opacity:0},{duration:350,fill:'forwards'});
+ ld.animate({backgroundColor:['#F2EDE4','rgba(242,237,228,0)']},{duration:700,delay:200,fill:'forwards'}).finished;
+ setTimeout(()=>{n1.style.visibility=pic.style.visibility='';ld.remove()},1130)};
+let started=false;const start=()=>{if(started)return;started=true;
+ const home=!views.includes(location.hash.slice(1))||location.hash=='#home',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const fly=home&&!calm&&!reloaded;if(fly)document.body.classList.add('handoff');
+ route();addEventListener('hashchange',()=>{document.body.classList.remove('handoff');route()});
+ if(fly)handoff();else{ld.style.animationDelay='0s';setTimeout(()=>ld.remove(),900)}};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)start();else{const t=setTimeout(start,reloaded?1150:2600);
+ const skip=()=>{clearTimeout(t);start()};ld.addEventListener('click',skip,{once:true});addEventListener('keydown',skip,{once:true})}
 $('#menuBtn').addEventListener('click',()=>{const n=$('#nav');n.classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',n.classList.contains('open'))});
 // contact
 $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText('priya48.ps@gmail.com');b.textContent='Copied'}catch(e){b.textContent='priya48.ps@gmail.com'}setTimeout(()=>b.textContent='Copy email',2000)});
